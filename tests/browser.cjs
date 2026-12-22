@@ -90,6 +90,28 @@ async function run(){
     assert.equal(out.length,481)
     assert(out.some(row=>row.includes('LSTM')))
     assert(out.some(row=>row.includes('Logistic V1')))
+    let newer=false,loads=0
+    const dist=path.join(__dirname,'..','dist')
+    const manifest=JSON.parse(await fs.readFile(path.join(dist,'version.json'),'utf8'))
+    await page.route('http://localhost/**',async route=>{
+      if(route.request().url().endsWith('/version.json')){
+        return route.fulfill({json:{...manifest,45:manifest[45]+Number(newer)}})
+      }
+      loads++
+      return route.fulfill({path:path.join(dist,'index.html'),contentType:'text/html'})
+    })
+    await page.goto('http://localhost/')
+    assert.equal(await page.locator('[data-tab="-1"]').getAttribute('aria-pressed'),'true')
+    assert(!(await page.locator('main').innerText()).includes('MoHomNay.cmd'))
+    await page.evaluate(()=>refreshPublishedDraws())
+    assert.equal(loads,1)
+    newer=true
+    await page.click('[data-tab="0"]')
+    await page.evaluate(()=>refreshPublishedDraws())
+    assert.equal(loads,1)
+    await page.click('[data-tab="-1"]')
+    await Promise.all([page.waitForEvent('load'), page.evaluate(()=>{void refreshPublishedDraws()})])
+    assert.equal(loads,2)
     assert.deepEqual(errors,[])
     console.log('Passed 96 views, AI filters, window, counts, time aggregation, history and both CSV exports.')
   }finally{await browser.close()}

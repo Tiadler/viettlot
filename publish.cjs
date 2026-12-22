@@ -16,3 +16,7 @@ for(const game of [45,55]){
 fs.mkdirSync('dist',{recursive:true})
 fs.copyFileSync('index.html','dist/index.html')
 fs.copyFileSync('data/LICENSE-vietlott-data.txt','dist/LICENSE-vietlott-data.txt')
+fs.writeFileSync('dist/version.json', JSON.stringify({
+  45: data[45].rows.length,
+  55: data[55].rows.length
+}))

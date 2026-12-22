@@ -202,4 +202,18 @@ function checkDay(){
 }
 setInterval(checkDay,15000)
 document.addEventListener('visibilitychange',checkDay)
+// Check only a small manifest on the hosted home page. Leave open reports alone.
+async function refreshPublishedDraws(){
+  if(tab!==-1 || document.hidden || !/^https?:$/.test(location.protocol))return
+  try{
+    const response=await fetch('/version.json',{cache:'no-store'})
+    if(!response.ok)return
+    const published=await response.json()
+    if(tab===-1 && [45,55].some(g=>Number.isInteger(published[g]) && published[g]>DATA[g].rows.length)){
+      location.reload()
+    }
+  }catch{ /* Keep the current snapshot when temporarily offline. */ }
+}
+setInterval(refreshPublishedDraws,300000)
+document.addEventListener('visibilitychange',refreshPublishedDraws)
 render()
