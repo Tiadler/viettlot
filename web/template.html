@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vietlott Lab V2 · Phân tích kết quả quay</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="wrap header">
+<div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#79edd3"/><path d="M9 24v-6m9 6V9m9 15V14" stroke="#123537" stroke-width="4.5" stroke-linecap="round"/></svg>Vietlott <span>Lab</span></div>
+<div id="game"><button data-game="45">Mega 6/45</button><button data-game="55">Power 6/55</button></div>
+<button id="csv"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Tải CSV</button>
+</div></header>
+<main class="wrap">
+<section class="intro"><div><h1 id="title"></h1><p id="dates"></p></div>
+<label>Phạm vi <select id="scope" aria-label="Phạm vi phân tích">
+<option value="0">Toàn bộ lịch sử</option><option value="500">500 kỳ gần nhất</option><option value="200">200 kỳ gần nhất</option></select></label></section>
+<nav id="tabs" aria-label="Chủ đề phân tích"></nav>
+<div id="content" aria-live="polite"></div>
+<details id="notes"><summary>Phương pháp và nguồn dữ liệu</summary>
+<div id="sources"></div>
+<p>Chỉ xét sáu số chính. Mô hình tham chiếu giả định mỗi kỳ chọn đều sáu số khác nhau và các kỳ độc lập. Dùng ngưỡng 5%. Giá trị p nhỏ cho thấy kết quả khó gặp dưới giả thuyết đã nêu. Giá trị p lớn không chứng minh giả thuyết đúng.</p>
+<p>Hiệu chỉnh Holm riêng cho từng nhóm số, cặp và độ trễ trong mỗi phạm vi. Phần AI hiệu chỉnh chung cho mọi mô hình, phạm vi, cửa sổ và cả hai trò. Dòng AI ở tổng quan dùng p nhỏ nhất đã hiệu chỉnh trong các mô hình V2 của phạm vi đang xem. Thẻ Ensemble dùng chế độ mở rộng dần.</p>
+<p>Nguồn A · <a href="https://github.com/vietvudanh/vietlott-data">vietvudanh/vietlott-data</a> (MIT) · Nguồn B · <a href="https://www.ketquadientoan.com/tat-ca-ky-xo-so-mega-6-45.html">Mega</a> và <a href="https://www.ketquadientoan.com/tat-ca-ky-xo-so-power-655.html">Power</a> tại Kết Quả Điện Toán. Đây là dữ liệu tổng hợp từ bên thứ ba. Đối chiếu giải thưởng tại <a href="https://vietlott.vn">Vietlott</a>.</p>
+</details>
+<footer>Vietlott Lab &nbsp; / &nbsp; Dự án phân tích độc lập <span>Dữ liệu lịch sử không bảo đảm kết quả kỳ sau.</span></footer>
+</main>
+<script>const DATA=/*DATA*/;</script>
+<script>/*JS*/</script>
+</body>
+</html>

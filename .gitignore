@@ -1,0 +1,12 @@
+__pycache__/
+*.tmp
+.venv/
+.pytest_cache/
+.vercel/
+node_modules/
+dist/
+.env*
+*.zip
+*.sqlite3*
+*.log
+*.pem

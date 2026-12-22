@@ -1,0 +1,58 @@
+name: Refresh Vietlott dashboard
+on:
+  schedule:
+    # 06:17 and 20:17 in Vietnam (UTC+7).
+    - cron: '17 23,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: daily-results
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: Read and reconcile new draws
+        id: data
+        run: |
+          python -m pip install requests==2.32.5
+          python -c "from history import update; update()"
+          if git diff --quiet -- data/645.csv data/655.csv; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Train, test and render
+        if: steps.data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.0
+          python -m pip install -r requirements-ci.txt
+          python build.py
+          python -m unittest discover -s tests -v
+          node publish.cjs
+      - name: Publish verified history and dashboard
+        if: steps.data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          git add -- data/645.csv data/655.csv index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh verified draws and daily dashboard"
+          git push origin HEAD:main

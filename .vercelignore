@@ -1,0 +1,15 @@
+.venv/
+.env*
+*.zip
+*.py
+*.cmd
+*.md
+*.log
+requirements*.txt
+data/*.sqlite3*
+data/*.csv
+.github/
+tests/
+web/
+dist/
+__pycache__/
